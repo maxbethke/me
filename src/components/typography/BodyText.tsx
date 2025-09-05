@@ -1,6 +1,10 @@
 import React, {PropsWithChildren} from "react";
 
-export const BodyText: React.FC = ({children, className, ...props}: PropsWithChildren) => (
+interface BodyTextProps extends PropsWithChildren {
+  className?: string;
+}
+
+export const BodyText: React.FC<BodyTextProps> = ({children, className, ...props}) => (
   <p
     className={'text-gray-500 ' + (className ?? '')}
     {...props}

@@ -1,7 +1,7 @@
 import React from "react";
 import {Button} from "@/components/ui/button";
 import {EnvelopeClosedIcon, GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon} from '@radix-ui/react-icons'
-import {Link} from "gatsby";
+import Link from 'next/link';
 
 export const Footer: React.FC = () => (
   <div className={'flex flex-col md:flex-row w-full items-center justify-evenly text-gray-500 gap-1'}>
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => (
         Stay hungry, stay foolish 🔥
       </a>
     </Button>
-    <Link to={'/impress'}>Impress</Link>
+    <Link href={'/impress'}>Impress</Link>
     <div>
       <Button variant={'ghost'} asChild>
         <a

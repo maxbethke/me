@@ -1,9 +1,8 @@
 import * as React from "react"
-import type { HeadFC, PageProps } from "gatsby"
 import {Page} from "@/components/layout/Page";
 import {Section} from "@/components/layout/Section";
 
-const ImpressPage: React.FC<PageProps> = () => {
+export default function ImpressPage() {
   return (
     <main>
       <Page className={'min-h-screen'}>
@@ -114,7 +113,3 @@ const ImpressPage: React.FC<PageProps> = () => {
     </main>
   )
 }
-
-export default ImpressPage
-
-export { Head } from '@/components/Head'

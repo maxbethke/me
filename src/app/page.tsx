@@ -1,6 +1,5 @@
 import * as React from "react"
-import type {PageProps} from "gatsby"
-import {TypeAnimation} from "react-type-animation";
+import {TypeAnimation} from "@/components/TypeAnimation";
 import {Section} from "@/components/layout/Section";
 import {Page} from "@/components/layout/Page";
 import {frameworks, languages, misc} from "@/data/skills";
@@ -8,7 +7,7 @@ import {Skill} from "@/components/Skill";
 import {Paper} from "@/components/layout/Paper";
 import {Button} from "@/components/ui/button";
 import {ExternalLink, Mail} from "lucide-react";
-import {InlineWidget} from "react-calendly";
+import {KoalendarEmbed} from "@/components/KoalendarEmbed";
 import {BodyText} from "@/components/typography/BodyText";
 
 const descriptions = [
@@ -21,7 +20,7 @@ const contactMethods = [
   {icon: Mail, buttonText: 'Send an E-Mail', url: 'mailto:office@maxbethke.de'},
 ]
 
-const IndexPage: React.FC<PageProps> = () => {
+export default function IndexPage() {
   return (
     <main>
       <Page>
@@ -31,10 +30,10 @@ const IndexPage: React.FC<PageProps> = () => {
             <h1>Maximilian Bethke</h1>
             <div className={'text-xl'}>
               <TypeAnimation
-                sequence={descriptions.flatMap(desc => [desc, 3000])}
-                speed={50}
-                preRenderFirstString
-                repeat={Infinity}
+                texts={descriptions}
+                className="text-xl"
+                speed={100}
+                pauseDuration={2000}
               />
             </div>
             <Button size={'lg'} asChild>
@@ -79,13 +78,7 @@ const IndexPage: React.FC<PageProps> = () => {
                   <BodyText>30min, Google Meets or Phone</BodyText>
                 </div>
                 <div className={'hidden md:block'}>
-                  <InlineWidget
-                    url="https://calendly.com/maxbethke/chat"
-                    styles={{width: 340, height: 600}}
-                    pageSettings={{
-                      hideEventTypeDetails: true,
-                    }}
-                  />
+                  <KoalendarEmbed className="w-[340px] h-[600px]" />
                 </div>
                 <div className={'block md:hidden'}>
                   <a href={'http://schedule.maxbethke.de'}>
@@ -100,8 +93,8 @@ const IndexPage: React.FC<PageProps> = () => {
               const IconComponent = method.icon
 
               return (
-                <a href={method.url}>
-                  <Paper key={key} className={'min-w-[200px]'}>
+                <a key={key} href={method.url}>
+                  <Paper className={'min-w-[200px]'}>
                     <Section className={'items-center'}>
                       <IconComponent size={96} className={'text-gray-400'}/>
                       <Button size={'lg'} className={'w-full'}>
@@ -118,7 +111,3 @@ const IndexPage: React.FC<PageProps> = () => {
     </main>
   )
 }
-
-export default IndexPage
-
-export { Head } from '@/components/Head'

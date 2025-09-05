@@ -1,6 +1,10 @@
 import React, {PropsWithChildren} from "react";
 
-export const Paper: React.FC = ({children, className, ...props}: PropsWithChildren) => (
+interface PaperProps extends PropsWithChildren {
+  className?: string;
+}
+
+export const Paper: React.FC<PaperProps> = ({children, className, ...props}) => (
   <div
     className={'bg-white rounded-lg border border-gray-400 shadow ' + (className ?? '')}
     {...props}
