@@ -16,12 +16,12 @@ jobs:
           path: |
             public
             .cache
-          key: ${{ runner.os }}-gatsby-build-${{ hashFiles('public') }}
+          key: ${{ runner.os }}-build-${{ hashFiles('public') }}
           restore-keys: |
-            ${{ runner.os }}-gatsby-build-
+            ${{ runner.os }}-build-
       - name: Install dependencies
         run: yarn install
-      - name: Build with Gatsby
+      - name: Build
         env:
           PREFIX_PATHS: 'false'
         run: yarn build
@@ -31,5 +31,5 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
           ssh-host: 46.202.156.155
           ssh-port: '65002'
-      - name: Rsync Gatsby build to server
-        run: rsync -avz -e "ssh -p 65002" --delete ./public/ u494166457@46.202.156.155:domains/maxbethke.de/public_html/
+      - name: Rsync build to server
+        run: rsync -avz -e "ssh -p 65002" --delete public/ u494166457@46.202.156.155:domains/maxbethke.de/public_html/
