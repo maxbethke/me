@@ -38,7 +38,7 @@ export default function IndexPage() {
             </div>
             <Button size={'lg'} asChild>
               <a
-                href={'https://docs.google.com/document/d/1iTbcPKkHD25vnUTUL7crH1M5fGkTj39UHgfBlhFoz9Y/edit?usp=sharing'}
+                href={'https://docs.google.com/document/d/1wRhNW3Gk0as6VkCWf4L0DzAnsHr_UK4ASh2HxbiayJw/edit?usp=sharing'}
                 target={'_blank'}
               >
                 <div className={'flex gap-2 items-center'}>
